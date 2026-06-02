@@ -1,0 +1,65 @@
+market:
+  primary: "CN"
+  reserve_hk_connect: true
+
+data:
+  history_provider: "baostock"
+  history_data_dir: "data/market"
+
+benchmark:
+  symbol: "000985.CSI"
+  name: "中证全指"
+
+universe:
+  min_listing_days: 120
+  exclude_st: true
+  exclude_bse: true
+  min_avg_turnover_20d: 20000000
+
+candidates:
+  classic_top_n: 150
+  heat_top_n: 150
+  llm_top_n: 50
+
+portfolio:
+  initial_cash: 500000
+  min_holdings: 30
+  target_holdings: 40
+  max_holdings: 50
+  max_daily_turnover_ratio: 0.30
+  max_premarket_replacements: 3
+
+scoring:
+  ai_weight: 0.65
+  classic_weight: 0.25
+  liquidity_weight: 0.10
+
+llm:
+  provider: "mock"
+  openai_compatible:
+    api_key: ""
+    api_key_env: "OPENAI_API_KEY"
+    base_url: "https://api.openai.com/v1"
+    base_url_env: "OPENAI_BASE_URL"
+    model: "gpt-4.1-mini"
+    model_env: "OPENAI_MODEL"
+    timeout: 60
+
+news:
+  enabled: true
+  max_items_per_ticker: 8
+  lookback_days: 3
+  sources:
+    - name: "cls_telegraph"
+      kind: "rss"
+      url: "https://rsshub.app/cls/telegraph"
+    - name: "cls_hot"
+      kind: "rss"
+      url: "https://rsshub.app/cls/hot"
+
+costs:
+  commission_rate: 0.0003
+  min_commission: 5
+  stamp_duty_rate: 0.0005
+  transfer_fee_rate: 0.00001
+  slippage_rate: 0.0005
